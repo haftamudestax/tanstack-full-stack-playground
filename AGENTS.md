@@ -39,3 +39,4 @@ use the editor.
 - `design-tokens` imports no React or MUI, so any UI framework can reuse it.
 - Shared packages export TypeScript source with no build step; Vite compiles them with the app.
 - Work on `main`; the user creates and merges branches.
+- Root `build`/`build:dev` must leave the output in root `dist/`, and a root `tsconfig.json` must exist, because Lovable's publish step checks both.

@@ -7,13 +7,25 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "env": ["VITE_*"],
+      "env": [
+        "VITE_*",
+        "LOVABLE_SANDBOX",
+        "LOVABLE_NITRO_PRESET",
+        "DEV_SERVER__PROJECT_PATH",
+        "NITRO_PRESET"
+      ],
       "outputs": ["dist/**", ".output/**"]
     },
     "build:dev": {
       "dependsOn": ["^build:dev"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "env": ["VITE_*"],
+      "env": [
+        "VITE_*",
+        "LOVABLE_SANDBOX",
+        "LOVABLE_NITRO_PRESET",
+        "DEV_SERVER__PROJECT_PATH",
+        "NITRO_PRESET"
+      ],
       "outputs": ["dist/**", ".output/**"]
     },
     "dev": {

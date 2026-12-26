@@ -71,8 +71,8 @@ No environment variables are needed yet. See `.env.example`; put real values in 
 | `pnpm clean`     | Removes build output and task logs                |
 | `pnpm format`    | Formats the repository with Prettier              |
 
-The production build is written to `apps/web/dist` or `apps/web/.output`, depending on the
-environment it is built in.
+The production build is written to `apps/web/.output`. In Lovable it is written to `apps/web/dist`
+and then copied to `dist/` at the repository root, which is what Lovable publishes.
 
 ## How Turborepo manages tasks
 
@@ -94,8 +94,8 @@ that without giving up pnpm:
 - `bun.lock` and `bunfig.toml` exist only for Lovable. `pnpm-lock.yaml` is the lockfile to rely on
   everywhere else.
 - Lovable's preview check runs the root `build:dev` script, a development-mode build.
+- `scripts/collect-dist.mjs` puts the build output in the root `dist/` folder.
+- The root `tsconfig.json` exists so that Lovable's typecheck can find the application.
 - The `dev` script ends in `--` so the port reaches Vite through Turborepo.
 - `apps/web/vite.config.ts` uses Lovable's TanStack Start preset, which requires the Tailwind Vite
   plugin to be installed even though the app styles with MUI.
-
-Publishing this monorepo through Lovable has not been verified.

@@ -15,12 +15,12 @@
   ],
   "scripts": {
     "dev": "turbo run dev --",
-    "build": "turbo run build",
-    "build:dev": "turbo run build:dev",
+    "build": "turbo run build && node scripts/collect-dist.mjs",
+    "build:dev": "turbo run build:dev && node scripts/collect-dist.mjs",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "clean": "turbo run clean",
+    "clean": "turbo run clean && node -e \"for (const d of ['dist','.wrangler']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
     "format": "prettier --write ."
   },
   "devDependencies": {
