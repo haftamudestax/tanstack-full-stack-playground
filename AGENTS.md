@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Turborepo monorepo: `apps/web`, `packages/{design-tokens,ui,config}`, and `database` at the root; import across workspaces by package name with `workspace:*`, so boundaries stay explicit.
+- pnpm is the package manager; `package.json` `workspaces`/`overrides` and `bun.lock` mirror it, because Lovable's preview installs with Bun.
+- Styling is Material UI with values from `@playground/design-tokens` (no Tailwind classes or shadcn), so tokens stay the single source.
+- `design-tokens` imports no React or MUI, so any UI framework can reuse it.
+- Shared packages export TypeScript source with no build step; Vite compiles them with the app.
+- Work on `main`; the user creates and merges branches.

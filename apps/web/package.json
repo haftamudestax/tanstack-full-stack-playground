@@ -1,0 +1,42 @@
+{
+  "name": "@playground/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "clean": "node -e \"for (const d of ['dist','.output','.tanstack','.turbo']) require('node:fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@playground/ui": "workspace:*",
+    "@tanstack/react-query": "^5.101.1",
+    "@tanstack/react-router": "1.170.42",
+    "@tanstack/react-start": "1.168.61",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@lovable.dev/vite-tanstack-config": "2.31.0",
+    "@playground/config": "workspace:*",
+    "@playground/design-tokens": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.16.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "nitro": "3.0.260603-beta",
+    "tailwindcss": "^4.3.5",
+    "vite": "8.1.7",
+    "vite-tsconfig-paths": "^6.0.2",
+    "vitest": "^4.1.12"
+  }
+}

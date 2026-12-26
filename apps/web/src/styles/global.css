@@ -1,0 +1,8 @@
+/* Document-level styles only. Component styling comes from the MUI theme in @playground/ui. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+}

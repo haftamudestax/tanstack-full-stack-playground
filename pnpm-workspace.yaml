@@ -1,0 +1,25 @@
+packages:
+  - apps/web
+  - packages/design-tokens
+  - packages/ui
+  - packages/config
+  - database
+
+# Supply-chain guard: skip package versions published less than a day ago.
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@lovable.dev/vite-tanstack-config"
+
+# Version pins carried over from the starter app (mirrored in package.json for Bun).
+overrides:
+  rolldown: 1.2.1
+  shell-quote: ">=1.11.0"
+  cross-spawn: 7.1.2
+
+# Dependencies allowed to run install scripts.
+allowBuilds:
+  "@tailwindcss/oxide": false
+  esbuild: true
+
+# Warn about stale installs instead of reinstalling before every script.
+verifyDepsBeforeRun: warn
