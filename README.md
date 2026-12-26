@@ -93,6 +93,7 @@ that without giving up pnpm:
   in step when adding a workspace.
 - `bun.lock` and `bunfig.toml` exist only for Lovable. `pnpm-lock.yaml` is the lockfile to rely on
   everywhere else.
+- Lovable's preview check runs the root `build:dev` script, a development-mode build.
 - The `dev` script ends in `--` so the port reaches Vite through Turborepo.
 - `apps/web/vite.config.ts` uses Lovable's TanStack Start preset, which requires the Tailwind Vite
   plugin to be installed even though the app styles with MUI.

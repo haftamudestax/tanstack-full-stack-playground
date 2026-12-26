@@ -10,6 +10,12 @@
       "env": ["VITE_*"],
       "outputs": ["dist/**", ".output/**"]
     },
+    "build:dev": {
+      "dependsOn": ["^build:dev"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["VITE_*"],
+      "outputs": ["dist/**", ".output/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true
