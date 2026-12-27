@@ -1,4 +1,4 @@
 {
   "extends": "@playground/config/typescript/library.json",
-  "include": ["src"]
+  "include": ["src", "test"]
 }
