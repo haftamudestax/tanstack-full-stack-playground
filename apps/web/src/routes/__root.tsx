@@ -1,4 +1,4 @@
-import { UiProvider } from "@playground/ui";
+import { AppThemeProvider } from "@playground/ui";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -39,7 +39,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <UiProvider>{children}</UiProvider>
+        <AppThemeProvider>{children}</AppThemeProvider>
         <Scripts />
       </body>
     </html>

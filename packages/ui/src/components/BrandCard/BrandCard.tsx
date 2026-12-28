@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import Card, { type CardProps } from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
@@ -91,11 +92,7 @@ export function BrandCard({
             {subtitle}
           </Typography>
         ) : null}
-        {children ? (
-          <Typography component="div" sx={{ mt: title || subtitle ? 2 : 0 }}>
-            {children}
-          </Typography>
-        ) : null}
+        {children ? <Box sx={{ mt: title || subtitle ? 2 : 0 }}>{children}</Box> : null}
       </CardContent>
       {actions ? (
         <CardActions disableSpacing sx={{ ...insetX, pt: 0, pb: inset, gap: 1, flexWrap: "wrap" }}>
