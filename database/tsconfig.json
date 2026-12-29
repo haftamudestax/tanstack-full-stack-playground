@@ -1,4 +1,12 @@
 {
   "extends": "@playground/config/typescript/library.json",
-  "include": ["src"]
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [
+    "src",
+    "schema",
+    "seeds",
+    "drizzle.config.ts"
+  ]
 }
