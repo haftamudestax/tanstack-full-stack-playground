@@ -210,7 +210,8 @@ function Modal() {
         }
       >
         <Typography>
-          Close it with the button, the Escape key or a click outside. It fills the screen on phones.
+          Close it with the button, the Escape key or a click outside. It fills the screen on
+          phones.
         </Typography>
       </BrandModal>
     </Section>

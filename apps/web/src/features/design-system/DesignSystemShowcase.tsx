@@ -35,8 +35,8 @@ export function DesignSystemShowcase() {
       >
         <Typography variant="h1">Design System</Typography>
         <Typography variant="subtitle1" sx={{ mt: 2, maxWidth: "40rem" }}>
-          One set of values, one theme and one set of components, shared so every app in the monorepo
-          looks and behaves the same way.
+          One set of values, one theme and one set of components, shared so every app in the
+          monorepo looks and behaves the same way.
         </Typography>
         <Typography variant="body2" sx={{ mt: 2, color: "text.secondary" }}>
           Packages: <strong>@playground/design-tokens</strong> and <strong>@playground/ui</strong>

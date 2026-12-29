@@ -180,7 +180,7 @@ function ValueList({ entries, unit }: { entries: [string, number][]; unit: strin
         {entries.map(([name, value]) => (
           <Box key={name} sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
             <Typography component="dt" variant="subtitle2">
-              {tokenLabel(name)}
+              {name}
             </Typography>
             <Box component="dd" sx={{ m: 0 }}>
               <Mono>
@@ -204,10 +204,7 @@ function Breakpoints() {
       title="Breakpoints"
       description="Minimum widths: xs mobile, sm and md tablet, lg desktop, xl large desktop."
     >
-      <ValueList
-        entries={theme.breakpoints.keys.map((key) => [key, breakpoints[key]])}
-        unit="px"
-      />
+      <ValueList entries={theme.breakpoints.keys.map((key) => [key, breakpoints[key]])} unit="px" />
     </Section>
   );
 }
@@ -215,7 +212,10 @@ function Breakpoints() {
 function Layers() {
   return (
     <Section id="z-index" title="Z-index" description="Stacking order for floating layers.">
-      <ValueList entries={Object.entries(zIndex)} unit="" />
+      <ValueList
+        entries={Object.entries(zIndex).map(([layer, value]) => [tokenLabel(layer), value])}
+        unit=""
+      />
     </Section>
   );
 }
