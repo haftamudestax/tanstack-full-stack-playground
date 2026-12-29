@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 
+import type { AuthUser } from "./features/auth/auth.types";
 import { createQueryClient } from "./lib/query-client";
 import { routeTree } from "./routeTree.gen";
 
@@ -9,7 +10,10 @@ export const getRouter = () => {
 
   return createRouter({
     routeTree,
-    context: { queryClient },
+    context: {
+      queryClient,
+      authUser: null as AuthUser | null,
+    },
     scrollRestoration: true,
     defaultPreload: "intent",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
