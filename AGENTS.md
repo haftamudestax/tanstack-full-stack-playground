@@ -35,8 +35,10 @@ use the editor.
 
 - Turborepo monorepo: `apps/web`, `packages/{design-tokens,ui,config}`, and `database` at the root; import across workspaces by package name with `workspace:*`, so boundaries stay explicit.
 - pnpm is the package manager; `package.json` `workspaces`/`overrides` and `bun.lock` mirror it, because Lovable's preview installs with Bun.
-- Styling is Material UI with values from `@playground/design-tokens` (no Tailwind classes or shadcn), so tokens stay the single source.
+- Styling is Material UI through the shared theme (no Tailwind classes or shadcn), so tokens stay the single source.
 - `design-tokens` imports no React or MUI, so any UI framework can reuse it.
 - Shared packages export TypeScript source with no build step; Vite compiles them with the app.
-- Work on `main`; the user creates and merges branches.
+- Work only on the feature branch the user checked out (`development` integrates, `main` is production); never switch or merge, because the user reviews each feature first.
+- Official values are written only in `packages/design-tokens/src/tokens.ts`; the theme, `Brand*` components and apps read them from there, so brand changes happen in one place.
+- Theme and reusable components live in `packages/ui` and are imported from its root; app pages live in `apps/web`, so shared code holds no app logic.
 - Root `build`/`build:dev` must leave the output in root `dist/`, and a root `tsconfig.json` must exist, because Lovable's publish step checks both.

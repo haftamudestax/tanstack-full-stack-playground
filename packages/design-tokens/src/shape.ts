@@ -1,4 +1,6 @@
-export const shape = {
-  borderRadius: 4,
-  borderWidth: 2,
-} as const;
+import { designTokens } from "./tokens";
+
+/** Corner radii in pixels. */
+export const radius = designTokens.radius;
+
+export type RadiusToken = keyof typeof radius;
