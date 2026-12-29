@@ -19,6 +19,12 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+database/.env
+database/.env.*
+!database/.env.example
+apps/web/.env
+apps/web/.env.*
+!apps/web/.env.example
 
 # Editor directories and files
 .vscode/*

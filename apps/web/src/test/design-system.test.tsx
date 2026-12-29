@@ -10,7 +10,10 @@ import { routeTree } from "@/routeTree.gen";
 
 describe("Design system page", () => {
   it("is routed at /design-system", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient(), authUser: null },
+    });
 
     expect(router.matchRoutes("/design-system").at(-1)?.routeId).toBe("/design-system");
   });
