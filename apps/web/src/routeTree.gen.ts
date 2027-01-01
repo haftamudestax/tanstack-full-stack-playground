@@ -18,6 +18,9 @@ import { Route as AuthForgotPasswordRouteImport } from './routes/auth.forgot-pas
 import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
 import { Route as AuthSignInRouteImport } from './routes/auth.sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/auth.sign-up'
+import { Route as AuthTasksIndexRouteImport } from './routes/_auth/tasks.index'
+import { Route as AuthTasksTaskIdRouteImport } from './routes/_auth/tasks.$taskId'
+import { Route as AuthTasksNewRouteImport } from './routes/_auth/tasks.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -63,6 +66,21 @@ const AuthSignUpRoute = AuthSignUpRouteImport.update({
   path: '/auth/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthTasksIndexRoute = AuthTasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthTasksTaskIdRoute = AuthTasksTaskIdRouteImport.update({
+  id: '/tasks/$taskId',
+  path: '/tasks/$taskId',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthTasksNewRoute = AuthTasksNewRouteImport.update({
+  id: '/tasks/new',
+  path: '/tasks/new',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,6 +91,9 @@ export interface FileRoutesByFullPath {
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/tasks/$taskId': typeof AuthTasksTaskIdRoute
+  '/tasks/new': typeof AuthTasksNewRoute
+  '/tasks/': typeof AuthTasksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -83,6 +104,9 @@ export interface FileRoutesByTo {
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/tasks/$taskId': typeof AuthTasksTaskIdRoute
+  '/tasks/new': typeof AuthTasksNewRoute
+  '/tasks': typeof AuthTasksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,6 +119,9 @@ export interface FileRoutesById {
   '/auth/reset-password': typeof AuthResetPasswordRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
+  '/_auth/tasks/$taskId': typeof AuthTasksTaskIdRoute
+  '/_auth/tasks/new': typeof AuthTasksNewRoute
+  '/_auth/tasks/': typeof AuthTasksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -107,6 +134,9 @@ export interface FileRouteTypes {
     | '/auth/reset-password'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/tasks/$taskId'
+    | '/tasks/new'
+    | '/tasks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -117,6 +147,9 @@ export interface FileRouteTypes {
     | '/auth/reset-password'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/tasks/$taskId'
+    | '/tasks/new'
+    | '/tasks'
   id:
     | '__root__'
     | '/'
@@ -128,6 +161,9 @@ export interface FileRouteTypes {
     | '/auth/reset-password'
     | '/auth/sign-in'
     | '/auth/sign-up'
+    | '/_auth/tasks/$taskId'
+    | '/_auth/tasks/new'
+    | '/_auth/tasks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -206,15 +242,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/tasks/': {
+      id: '/_auth/tasks/'
+      path: '/tasks'
+      fullPath: '/tasks/'
+      preLoaderRoute: typeof AuthTasksIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/tasks/$taskId': {
+      id: '/_auth/tasks/$taskId'
+      path: '/tasks/$taskId'
+      fullPath: '/tasks/$taskId'
+      preLoaderRoute: typeof AuthTasksTaskIdRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/tasks/new': {
+      id: '/_auth/tasks/new'
+      path: '/tasks/new'
+      fullPath: '/tasks/new'
+      preLoaderRoute: typeof AuthTasksNewRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
   }
 }
 
 interface AuthRouteRouteChildren {
   AuthDashboardRoute: typeof AuthDashboardRoute
+  AuthTasksTaskIdRoute: typeof AuthTasksTaskIdRoute
+  AuthTasksNewRoute: typeof AuthTasksNewRoute
+  AuthTasksIndexRoute: typeof AuthTasksIndexRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthDashboardRoute: AuthDashboardRoute,
+  AuthTasksTaskIdRoute: AuthTasksTaskIdRoute,
+  AuthTasksNewRoute: AuthTasksNewRoute,
+  AuthTasksIndexRoute: AuthTasksIndexRoute,
 }
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
