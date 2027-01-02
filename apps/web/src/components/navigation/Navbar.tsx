@@ -3,6 +3,7 @@ import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
+import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Link, useRouteContext } from "@tanstack/react-router";
 
@@ -73,16 +74,53 @@ export function Navbar() {
             }}
           >
             {authUser ? (
-              <BrandButton
-                variant="contained"
-                color="primary"
-                size="medium"
-                onClick={handleSignOut}
-                loading={isSigningOut}
-                disabled={isSigningOut}
-              >
-                Sign out
-              </BrandButton>
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+                <Link
+                  to="/tasks"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px 20px",
+                    borderRadius: "8px",
+                    backgroundColor: "#D99B16",
+                    color: "#171717",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    transition: "background-color 0.2s ease",
+                  }}
+                >
+                  All Tasks
+                </Link>
+                {/* <Link
+                  to="/tasks/new"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "8px 20px",
+                    borderRadius: "8px",
+                    backgroundColor: "#D99B16",
+                    color: "#171717",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    transition: "background-color 0.2s ease",
+                  }}
+                >
+                  Create Task
+                </Link> */}
+
+                <BrandButton
+                  variant="outlined"
+                  color="primary"
+                  size="medium"
+                  onClick={handleSignOut}
+                  loading={isSigningOut}
+                  disabled={isSigningOut}
+                >
+                  Sign out
+                </BrandButton>
+              </Stack>
             ) : (
               <>
                 <BrandButton
