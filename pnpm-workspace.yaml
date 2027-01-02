@@ -19,6 +19,7 @@ overrides:
 # Dependencies allowed to run install scripts.
 allowBuilds:
   "@tailwindcss/oxide": false
+  cypress: true
   esbuild: true
 
 # Warn about stale installs instead of reinstalling before every script.

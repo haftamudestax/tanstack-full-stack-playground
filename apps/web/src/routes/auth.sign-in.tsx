@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -13,7 +14,11 @@ import { signInSchema } from "@/features/auth/auth.schemas";
 export const Route = createFileRoute("/auth/sign-in")({
   validateSearch: (search: Record<string, unknown>) => ({
     redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined,
-    passwordUpdated: search["passwordUpdated"] === "1",
+
+    passwordUpdated:
+      search["passwordUpdated"] === "1" ||
+      search["passwordUpdated"] === 1 ||
+      search["passwordUpdated"] === true,
   }),
   component: SignInPage,
 });
