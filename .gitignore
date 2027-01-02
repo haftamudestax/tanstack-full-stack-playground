@@ -36,3 +36,9 @@ apps/web/.env.*
 *.njsproj
 *.sln
 *.sw?
+# Test coverage reports
+test/coverage/
+coverage/
+# Test coverage reports
+test/coverage/
+coverage/

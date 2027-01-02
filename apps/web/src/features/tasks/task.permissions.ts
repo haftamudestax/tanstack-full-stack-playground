@@ -9,12 +9,10 @@ import { getDatabase, tasks } from "@playground/database";
  */
 export async function findOwnedTask(userId: string, taskId: string) {
   const db = getDatabase();
-
   const [task] = await db
     .select()
     .from(tasks)
     .where(and(eq(tasks.id, taskId), eq(tasks.userId, userId)))
     .limit(1);
-
   return task ?? null;
 }

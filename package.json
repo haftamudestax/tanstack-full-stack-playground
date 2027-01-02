@@ -19,12 +19,17 @@
     "build:dev": "turbo run build:dev && node scripts/collect-dist.mjs",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
+    "test": "pnpm test:unit && pnpm test:integration && pnpm test:e2e",
+    "test:unit": "turbo run test",
+    "test:integration": "pnpm --filter @playground/web exec vitest run --config vitest.integration.config.ts",
+    "test:e2e": "start-server-and-test \"pnpm --filter @playground/web dev -- --host 127.0.0.1 --port 8080\" http://127.0.0.1:8080 \"cypress run --project test/e2e/cypress\"",
+    "test:coverage": "pnpm --filter @playground/web test:coverage",
     "clean": "turbo run clean && node -e \"for (const d of ['dist','.wrangler']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
     "format": "prettier --write ."
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
+    "cypress": "^16.7.0",
     "eslint": "^9.39.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",
@@ -32,6 +37,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
     "prettier": "^3.7.3",
+    "start-server-and-test": "3.0.14",
     "turbo": "^2.11.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.73.0"
